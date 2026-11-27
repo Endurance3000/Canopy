@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | Canopy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23283618'/%3E%3Cpath d='M50 16 22 56h18L28 82h44L60 56h18z' fill='%23fefae0'/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="canopy-navbar-root"></div>
+
+    <main>
+      <div class="container py-5">
+        <div class="row justify-content-center align-items-center min-vh-75">
+          <div class="col-md-6 col-lg-5">
+            <div class="card auth-card p-4 p-md-5">
+              <div class="text-center mb-4">
+                <h2 class="brand-font fs-1 mb-1 brand-color text-uppercase fw-bold">
+                  JOIN CANOPY
+                </h2>
+                <p class="auth-subtitle mb-0">
+                  Create an account to share your nature photos
+                </p>
+              </div>
+
+              <div
+                id="nonFieldErrors"
+                class="alert alert-danger py-2 px-3 rounded-3 small mb-4 d-none"
+              ></div>
+
+              <form id="signupForm">
+                <div class="mb-3">
+                  <label for="id_username" class="form-label auth-label mb-1"
+                    >Username</label
+                  >
+                  <div class="input-icon-wrapper">
+                    <i class="bi bi-person input-icon"></i>
+                    <input
+                      type="text"
+                      name="username"
+                      id="id_username"
+                      class="form-control rounded-pill auth-input"
+                      placeholder="Choose a username"
+                      required
+                    />
+                  </div>
+                  <div
+                    id="error_username"
+                    class="text-danger small mt-1 ms-2 fw-medium d-none"
+                  ></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="id_email" class="form-label auth-label mb-1"
+                    >Email Address</label
+                  >
+                  <div class="input-icon-wrapper">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input
+                      type="email"
+                      name="email"
+                      id="id_email"
+                      class="form-control rounded-pill auth-input"
+                      placeholder="Enter your email"
+                      required
+                    />
+                  </div>
+                  <div
+                    id="error_email"
+                    class="text-danger small mt-1 ms-2 fw-medium d-none"
+                  ></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="id_password1" class="form-label auth-label mb-1"
+                    >Password</label
+                  >
+                  <div class="input-icon-wrapper">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input
+                      type="password"
+                      name="password1"
+                      id="id_password1"
+                      class="form-control rounded-pill auth-input"
+                      placeholder="Create a password"
+                      required
+                    />
+                  </div>
+                  <div
+                    id="error_password1"
+                    class="text-danger small mt-1 ms-2 fw-medium d-none"
+                  ></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="id_password2" class="form-label auth-label mb-1"
+                    >Confirm Password</label
+                  >
+                  <div class="input-icon-wrapper">
+                    <i class="bi bi-lock-fill input-icon"></i>
+                    <input
+                      type="password"
+                      name="password2"
+                      id="id_password2"
+                      class="form-control rounded-pill auth-input"
+                      placeholder="Confirm your password"
+                      required
+                    />
+                  </div>
+                  <div
+                    id="error_password2"
+                    class="text-danger small mt-1 ms-2 fw-medium d-none"
+                  ></div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-canopy w-100 rounded-pill py-2.5 mt-4 brand-font fs-5 text-uppercase fw-semibold shadow-sm"
+                >
+                  SIGN UP
+                </button>
+              </form>
+
+              <div class="text-center mt-4 pt-3 border-top border-dark border-opacity-10">
+                <p class="auth-footer-text mb-0">
+                  Already have an account?
+                  <a href="/login.html" class="auth-link ms-1">Log In</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="canopy-directory-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

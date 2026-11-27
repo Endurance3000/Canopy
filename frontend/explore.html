@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore | Canopy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23283618'/%3E%3Cpath d='M50 16 22 56h18L28 82h44L60 56h18z' fill='%23fefae0'/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="canopy-navbar-root"></div>
+
+    <main>
+      <div class="container py-4">
+        <div class="text-center my-4">
+          <h1 class="brand-font display-4 brand-color fw-bold">EXPLORE CANOPY</h1>
+          <p class="text-secondary fs-5">
+            Discover trending captures and recent community additions.
+          </p>
+        </div>
+
+        <!-- TRENDING SECTION -->
+        <section class="my-5">
+          <h3 class="brand-font fs-2 brand-color mb-3">TRENDING CAPTURES</h3>
+          <div id="trendingGrid" class="row g-4"></div>
+        </section>
+      </div>
+
+      <!-- SIMPLIFIED LIGHTBOX MODAL WITH DETAILED VIEW LINK -->
+      <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content modal-content-canopy overflow-hidden">
+            <div class="modal-body p-0">
+              <div class="lightbox-wrapper">
+                <div class="lightbox-img-side">
+                  <img id="lightboxImg" src="" alt="Modal View" />
+                </div>
+                <div class="lightbox-info-side">
+                  <div>
+                    <div class="d-flex justify-content-end mb-2">
+                      <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <h3
+                      id="lightboxTitle"
+                      class="brand-font fs-2 brand-color mb-1"
+                    ></h3>
+                    <p id="lightboxAuthor" class="text-secondary small mb-1"></p>
+                    <p id="lightboxLocation" class="text-muted small mb-2"></p>
+
+                    <div
+                      class="d-flex gap-4 text-muted small my-2 pb-2 border-bottom"
+                    >
+                      <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-eye"></i>
+                        <strong id="lightboxViews">0</strong> views
+                      </span>
+                      <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-heart-fill brand-color"></i>
+                        <strong id="lightboxLikes">0</strong> likes
+                      </span>
+                    </div>
+
+                    <p id="lightboxDescription" class="small text-dark mt-3 mb-4"></p>
+                  </div>
+
+                  <div class="d-flex flex-column gap-2">
+                    <a
+                      id="lightboxDetailBtn"
+                      href="#"
+                      class="btn btn-canopy rounded-pill py-2 brand-font fs-5 text-center"
+                    >
+                      <i class="bi bi-info-circle me-1"></i> Advanced View
+                    </a>
+                    <a
+                      id="lightboxDownloadBtn"
+                      href="#"
+                      download
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-canopy-outline rounded-pill py-2 brand-font fs-5 text-center"
+                    >
+                      Download Image
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="canopy-directory-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/explore.js"></script>
+  </body>
+</html>

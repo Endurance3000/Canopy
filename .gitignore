@@ -5,3 +5,8 @@ __pycache__/
 .vscode/
 .idea/
 media/
+.env
+backend/.env
+frontend/.env
+
+/backend/assets/

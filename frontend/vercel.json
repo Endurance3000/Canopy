@@ -1,0 +1,18 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://REPLACE_WITH_YOUR_RENDER_BACKEND.onrender.com/api/$1"
+    },
+    {
+      "source": "/media/(.*)",
+      "destination": "https://REPLACE_WITH_YOUR_RENDER_BACKEND.onrender.com/media/$1"
+    },
+    { "source": "/explore", "destination": "/explore.html" },
+    { "source": "/upload", "destination": "/upload.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/signup", "destination": "/signup.html" },
+    { "source": "/photo/:id", "destination": "/photo.html" },
+    { "source": "/profile/:username", "destination": "/profile.html" }
+  ]
+}

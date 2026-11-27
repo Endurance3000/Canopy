@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canopy | Discover &amp; Share Nature Photography</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>"
+    />
+
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Design System -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div id="canopy-navbar-root"></div>
+
+    <main>
+      <div class="container-fluid py-2 px-lg-5">
+        <!-- HERO SECTION WITH SPOTLIGHT CAROUSEL -->
+        <section class="hero-section-wrapper">
+          <div class="hero-carousel-wrapper">
+            <button class="scroll-btn left" id="scrollLeft" aria-label="Scroll left">
+              &#10094;
+            </button>
+
+            <div class="carousel-container" id="carouselContainer"></div>
+
+            <button class="scroll-btn right" id="scrollRight" aria-label="Scroll right">
+              &#10095;
+            </button>
+          </div>
+
+          <div class="scroll-progress-wrapper">
+            <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+          </div>
+        </section>
+
+        <!-- SEARCH & QUICK TAGS SECTION -->
+        <section class="my-4">
+          <div class="search-container">
+            <form
+              id="searchForm"
+              action="/index.html"
+              method="GET"
+              class="search-input-group d-flex align-items-center"
+            >
+              <input
+                type="text"
+                name="q"
+                id="searchInput"
+                class="form-control"
+                placeholder="Search by photo title..."
+              />
+              <button
+                type="submit"
+                class="btn btn-canopy rounded-pill px-4 ms-2 brand-font text-uppercase"
+              >
+                Search
+              </button>
+            </form>
+          </div>
+
+          <div
+            id="categoryPills"
+            class="d-flex justify-content-center gap-2 flex-wrap mt-3"
+          >
+            <a href="/index.html" class="filter-pill active">All Shots</a>
+          </div>
+        </section>
+
+        <!-- EDITORIAL COLLECTION BANNER -->
+        <section class="my-5">
+          <div class="curated-banner p-4 p-md-5">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+              alt="Curated Stream"
+              class="curated-banner-img d-none d-md-block"
+            />
+            <div class="col-md-7 position-relative z-1">
+              <span class="badge bg-warning text-dark mb-2 fw-bold text-uppercase"
+                >Weekly Curation</span
+              >
+              <h2 class="brand-font display-5 fw-bold mb-2">
+                Reflections &amp; Still Waters
+              </h2>
+              <p class="opacity-75 mb-4 fs-5">
+                A minimalist collection capturing pristine mirror lakes, misty alpine
+                rivers, and untouched shorelines across the globe.
+              </p>
+              <a
+                href="/explore.html"
+                class="btn btn-canopy rounded-pill px-4 py-2 brand-font fs-5"
+                >Explore Collection</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- COMMUNITY STATS BANNER -->
+        <div
+          class="row text-center my-5 py-4 rounded-4 shadow-sm"
+          style="background-color: rgba(85, 107, 47, 0.15)"
+        >
+          <div
+            class="col-md-4 mb-3 mb-md-0 border-end border-secondary border-opacity-25"
+          >
+            <h3 id="statTotalPhotos" class="brand-font fs-1 brand-color mb-0">0</h3>
+            <p class="text-uppercase small text-secondary fw-bold mb-0">
+              Captures Shared
+            </p>
+          </div>
+          <div
+            class="col-md-4 mb-3 mb-md-0 border-end border-secondary border-opacity-25"
+          >
+            <h3 id="statPhotographers" class="brand-font fs-1 brand-color mb-0">0</h3>
+            <p class="text-uppercase small text-secondary fw-bold mb-0">
+              Active Photographers
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h3 id="statCategories" class="brand-font fs-1 brand-color mb-0">0</h3>
+            <p class="text-uppercase small text-secondary fw-bold mb-0">
+              Nature Categories
+            </p>
+          </div>
+        </div>
+
+        <!-- MASONRY GRID WITH DYNAMIC ASPECT RATIOS -->
+        <section id="recent-discoveries" class="py-2">
+          <div
+            class="discoveries-heading d-flex justify-content-between align-items-center mb-4"
+          >
+            <h3 class="brand-font fs-2 brand-color mb-0">RECENT DISCOVERIES</h3>
+            <div class="discoveries-sort d-flex align-items-center gap-2">
+              <label class="brand-font">Sort by</label>
+              <div class="discoveries-sort-menu">
+                <button
+                  type="button"
+                  class="discoveries-sort-trigger"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-controls="discoveries-sort-options"
+                >
+                  <span id="discoveriesSortLabel">Newest</span>
+                  <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div
+                  id="discoveries-sort-options"
+                  class="discoveries-sort-options"
+                  role="menu"
+                >
+                  <button type="button" data-sort="recent" role="menuitem">Newest</button>
+                  <button type="button" data-sort="views" role="menuitem">Most viewed</button>
+                  <button type="button" data-sort="likes" role="menuitem">Most liked</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="masonryGrid" class="masonry-grid"></div>
+        </section>
+      </div>
+
+      <!-- LIGHTBOX MODAL WITH METRICS -->
+      <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content modal-content-canopy overflow-hidden">
+            <div class="modal-body p-0">
+              <div class="lightbox-wrapper">
+                <div class="lightbox-img-side">
+                  <img id="lightboxImg" src="" alt="Modal View" />
+                </div>
+                <div class="lightbox-info-side">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span class="badge bg-success bg-opacity-25 text-success"
+                        >Verified Original</span
+                      >
+                      <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <h3
+                      id="lightboxTitle"
+                      class="brand-font fs-2 brand-color mb-1"
+                    ></h3>
+                    <p id="lightboxAuthor" class="text-secondary small mb-1"></p>
+                    <p id="lightboxLocation" class="text-muted small mb-2"></p>
+
+                    <div
+                      class="d-flex gap-4 text-muted small my-2 pb-2 border-bottom"
+                    >
+                      <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-eye"></i>
+                        <strong id="lightboxViews">0</strong> views
+                      </span>
+                      <span class="d-flex align-items-center gap-1">
+                        <i class="bi bi-heart-fill brand-color"></i>
+                        <strong id="lightboxLikes">0</strong> likes
+                      </span>
+                    </div>
+
+                    <p id="lightboxDescription" class="small text-dark mb-3"></p>
+
+                    <h6 class="brand-font fs-5 brand-color mb-2">
+                      Camera Specs (EXIF)
+                    </h6>
+                    <div class="bg-light p-3 rounded-3 mb-4 small">
+                      <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Camera</span>
+                        <span id="lightboxCamera" class="fw-bold">N/A</span>
+                      </div>
+                      <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Aperture</span>
+                        <span id="lightboxAperture" class="fw-bold">N/A</span>
+                      </div>
+                      <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Shutter Speed</span>
+                        <span id="lightboxShutter" class="fw-bold">N/A</span>
+                      </div>
+                      <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">ISO</span>
+                        <span id="lightboxISO" class="fw-bold">N/A</span>
+                      </div>
+                      <div class="d-flex justify-content-between py-1">
+                        <span class="text-muted">Focal Length</span>
+                        <span id="lightboxFocal" class="fw-bold">N/A</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button
+                      id="lightboxLikeBtn"
+                      type="button"
+                      class="btn btn-canopy-outline rounded-pill px-3 py-2 brand-font d-flex align-items-center gap-2"
+                    >
+                      <i id="lightboxLikeIcon" class="bi bi-heart"></i>
+                      <span id="lightboxLikeText">Like</span>
+                    </button>
+                    <a
+                      id="lightboxDownloadBtn"
+                      href="#"
+                      download
+                      target="_blank"
+                      rel="noopener"
+                      class="btn btn-canopy w-100 rounded-pill py-2 brand-font fs-5"
+                      >Download</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="canopy-directory-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/carousel.js"></script>
+    <script src="/js/index.js"></script>
+  </body>
+</html>
